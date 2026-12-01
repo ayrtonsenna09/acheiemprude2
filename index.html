@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achei em Prude — Demonstração acadêmica</title>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            prudeNavy: '#0D1B4C',
+            prudeBlue: '#003B73',
+            prudeTeal: '#2A9D8F',
+            prudeMint: '#5CE1E6',
+            prudeBg: '#FAF9F6',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-prudeBg text-prudeNavy font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOPO AZUL CENTRALIZADO: LOGO + APENAS "Demonstração acadêmica" + 4 ABAS -->
+  <!-- ===================================================================== -->
+  <header class="bg-prudeBlue text-white shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 pt-6 pb-4 flex flex-col items-center text-center">
+      <!-- Logo Achei em Prude no topo azul -->
+      <button
+        type="button"
+        onclick="navigateTo('inicio')"
+        aria-label="Voltar para a página inicial da Achei em Prude"
+        class="inline-flex items-center gap-3 bg-white/95 hover:bg-white text-prudeNavy px-4 py-2 rounded-2xl shadow-xs transition cursor-pointer"
+      >
+        <svg class="w-8 h-10 shrink-0" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 4C16.536 4 4 16.536 4 32C4 51.5 32 72 32 72C32 72 60 51.5 60 32C60 16.536 47.464 4 32 4Z" fill="#5CE1E6" />
+          <circle cx="32" cy="31" r="15" fill="#FAF9F6" />
+          <path d="M24.5 31.5L29.6 36.6L39.8 26.4" stroke="#0D1B4C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="text-left leading-tight">
+          <span class="block text-xl font-extrabold text-prudeNavy">Achei</span>
+          <span class="block text-xs font-bold text-prudeTeal -mt-0.5">em Prude</span>
+        </div>
+      </button>
+
+      <!-- Apenas uma frase abaixo da logo -->
+      <p class="mt-2.5 text-xs sm:text-sm font-medium text-prudeMint tracking-wide">
+        Demonstração acadêmica
+      </p>
+    </div>
+
+    <!-- Menu limpo com as 4 abas exatas em sentence case (1ª letra maiúscula) -->
+    <nav aria-label="Navegação principal" class="bg-prudeNavy/45 border-t border-white/10">
+      <div class="max-w-5xl mx-auto px-3 py-2 grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <button
+          id="nav-encontre"
+          type="button"
+          onclick="navigateTo('encontre')"
+          class="nav-item py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-tight transition text-white/90 hover:bg-white/15 cursor-pointer"
+        >
+          Encontre o ideal (Serviços)
+        </button>
+        <button
+          id="nav-planos"
+          type="button"
+          onclick="navigateTo('planos')"
+          class="nav-item py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-tight transition text-white/90 hover:bg-white/15 cursor-pointer"
+        >
+          Planos e retorno
+        </button>
+        <button
+          id="nav-indique"
+          type="button"
+          onclick="navigateTo('indique')"
+          class="nav-item py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-tight transition text-white/90 hover:bg-white/15 cursor-pointer"
+        >
+          Indique
+        </button>
+        <button
+          id="nav-contatos"
+          type="button"
+          onclick="navigateTo('contatos')"
+          class="nav-item py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-tight transition text-white/90 hover:bg-white/15 cursor-pointer"
+        >
+          Contatos e mais informações
+        </button>
+        <button
+          id="nav-conta"
+          type="button"
+          onclick="navigateTo('conta')"
+          class="nav-item col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-tight transition text-white/90 hover:bg-white/15 cursor-pointer"
+        >
+          Entrar / Minhas reservas
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTEÚDO PRINCIPAL                                                    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 sm:py-10 pb-20">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- TELA INICIAL (LOGO + FRASE PRINCIPAL + ATALHOS DIRETOS)             -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-inicio" class="py-4 sm:py-8 flex flex-col items-center text-center space-y-8">
+      <div class="bg-white rounded-3xl p-7 sm:p-12 border border-slate-200/80 shadow-sm max-w-3xl w-full flex flex-col items-center">
+        <!-- Logo em destaque na página inicial -->
+        <div class="flex items-center gap-3.5 mb-6">
+          <svg class="w-14 h-16 shrink-0" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 4C16.536 4 4 16.536 4 32C4 51.5 32 72 32 72C32 72 60 51.5 60 32C60 16.536 47.464 4 32 4Z" fill="#5CE1E6" />
+            <circle cx="32" cy="31" r="15" fill="#FAF9F6" />
+            <path d="M24.5 31.5L29.6 36.6L39.8 26.4" stroke="#0D1B4C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="text-left">
+            <span class="block text-3xl sm:text-4xl font-extrabold text-prudeNavy leading-none">Achei</span>
+            <span class="block text-xl sm:text-2xl font-bold text-prudeTeal mt-0.5">em Prude</span>
+          </div>
+        </div>
+
+        <!-- Frase principal na página inicial -->
+        <h1 class="text-xl sm:text-3xl font-extrabold text-prudeNavy leading-snug max-w-2xl">
+          A Achei em Prude tem o propósito de encontrar seu prestador mais adequado, com garantia de qualidade a partir da visita de nossa equipe.
+        </h1>
+
+        <p class="mt-3 text-sm sm:text-base text-slate-600 max-w-xl">
+          Profissionais do dia a dia em Prudentópolis, sem rede social bagunçada e com seleção presencial.
+        </p>
+
+        <p class="mt-2.5 text-xs text-slate-400 max-w-lg">
+          Nota acadêmica: protótipo demonstrativo elaborado com apoio de Inteligência Artificial na estruturação da interface.
+        </p>
+
+        <!-- Atalhos rápidos -->
+        <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-lg">
+          <button
+            type="button"
+            onclick="navigateTo('encontre')"
+            class="py-3.5 px-5 rounded-2xl bg-prudeBlue text-white font-bold text-sm hover:bg-prudeNavy transition shadow-xs cursor-pointer"
+          >
+            Ver serviços oferecidos
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('indique')"
+            class="py-3.5 px-5 rounded-2xl bg-prudeMint/25 text-prudeNavy border border-prudeTeal/40 font-bold text-sm hover:bg-prudeMint/40 transition cursor-pointer"
+          >
+            Indique
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SEÇÃO 1: Encontre o ideal                                           -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-encontre" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-prudeMint/25 text-prudeNavy mb-1">
+            Catálogo de serviços oferecidos em Prudentópolis
+          </span>
+          <h2 class="text-2xl font-extrabold text-prudeNavy">Encontre o ideal — Serviços oferecidos</h2>
+          <p class="text-sm text-slate-600">Escolha a categoria abaixo para ver os serviços disponíveis e solicitar orçamento ou reserva.</p>
+        </div>
+        <button
+          type="button"
+          onclick="navigateTo('inicio')"
+          class="text-xs font-semibold text-prudeBlue hover:underline self-start sm:self-auto cursor-pointer"
+        >
+          ← Voltar ao início
+        </button>
+      </div>
+
+      <!-- Filtros de categoria -->
+      <div id="category-pills" class="flex flex-wrap gap-2"></div>
+
+      <!-- Grade de prestadores -->
+      <div id="providers-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SEÇÃO 2: Planos e retorno                                           -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-planos" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-prudeNavy">Planos e retorno</h2>
+          <p class="text-sm text-slate-600">Pagamento do serviço direto ao prestador. Escolha um plano abaixo para seguir ao pagamento demonstrativo.</p>
+        </div>
+        <button
+          type="button"
+          onclick="navigateTo('inicio')"
+          class="text-xs font-semibold text-prudeBlue hover:underline self-start sm:self-auto cursor-pointer"
+        >
+          ← Voltar ao início
+        </button>
+      </div>
+
+      <!-- ETAPA 1: Seleção dos 3 Planos -->
+      <div id="plans-step-select" class="space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Plano Mensal -->
+          <div
+            id="plan-card-mensal"
+            role="button"
+            tabindex="0"
+            onclick="selectPlan('mensal')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('mensal');}"
+            class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between transition cursor-pointer hover:border-prudeBlue/60"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-500">Mensal</span>
+                <span id="plan-badge-mensal" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">
+                  Selecionar
+                </span>
+              </div>
+              <p class="mt-2 text-2xl font-extrabold text-prudeNavy">R$ 59,90<span class="text-xs font-normal text-slate-500">/mês</span></p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-600">
+                <li>✓ Acesso antecipado a novos prestadores</li>
+                <li>✓ Contato direto sem intermediários</li>
+                <li class="text-slate-400">— Sem retorno (cashback)</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              Renovação mensal sem fidelidade
+            </div>
+          </div>
+
+          <!-- Plano Semestral -->
+          <div
+            id="plan-card-semestral"
+            role="button"
+            tabindex="0"
+            onclick="selectPlan('semestral')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('semestral');}"
+            class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between transition cursor-pointer hover:border-prudeBlue/60"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-prudeTeal">Semestral</span>
+                <span id="plan-badge-semestral" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">
+                  Selecionar
+                </span>
+              </div>
+              <p class="mt-2 text-2xl font-extrabold text-prudeNavy">R$ 319,00<span class="text-xs font-normal text-slate-500">/semestre</span></p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-600">
+                <li>✓ Acesso antecipado a novos prestadores</li>
+                <li>✓ Economia na assinatura de 6 meses</li>
+                <li class="text-slate-400">— Sem retorno (cashback)</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              Vigência de 6 meses
+            </div>
+          </div>
+
+          <!-- Plano Anual -->
+          <div
+            id="plan-card-anual"
+            role="button"
+            tabindex="0"
+            onclick="selectPlan('anual')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('anual');}"
+            class="bg-white rounded-2xl p-5 border-2 border-prudeBlue shadow-xs flex flex-col justify-between transition cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-prudeMint/30 text-prudeNavy">Anual</span>
+                <span id="plan-badge-anual" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-prudeBlue text-white">
+                  Selecionado
+                </span>
+              </div>
+              <p class="mt-2 text-2xl font-extrabold text-prudeNavy">R$ 550,00<span class="text-xs font-normal text-slate-500">/ano</span></p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-600">
+                <li>✓ Acesso antecipado a novos prestadores</li>
+                <li>✓ Cashback exclusivo por metas fixas no ano: <strong>5 usos = R$ 27,50</strong>; <strong>10 usos = R$ 55,00</strong>; <strong>15+ usos = teto de R$ 110,00</strong></li>
+                <li>✓ O cliente escolhe quando resgatar dentro do ciclo anual</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100 text-xs font-semibold text-prudeTeal">
+              Vigência de 12 meses • Único com cashback
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra inferior com resumo do plano escolhido e botão para ir ao pagamento -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div>
+            <span class="block text-xs text-slate-500">Plano selecionado</span>
+            <p id="selected-plan-summary" class="text-base font-extrabold text-prudeNavy">
+              Plano Anual — R$ 550,00/ano
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="goToCheckout()"
+            class="px-6 py-3.5 rounded-xl bg-prudeBlue text-white font-bold text-sm hover:bg-prudeNavy transition shadow-xs cursor-pointer text-center"
+          >
+            Ir para pagamento
+          </button>
+        </div>
+      </div>
+
+      <!-- ETAPA 2: Tela dedicada de Pagamento da assinatura (Demonstração) -->
+      <div id="plans-step-checkout" class="hidden space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="backToPlans()"
+            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-prudeBlue hover:underline cursor-pointer"
+          >
+            ← Voltar aos planos
+          </button>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-prudeMint/25 text-prudeNavy">
+            Demonstração acadêmica
+          </span>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-6">
+          <div>
+            <h3 class="text-xl font-extrabold text-prudeNavy">Pagamento da assinatura (Demonstração)</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Revise o plano escolhido, selecione a forma de pagamento simulada e confirme para concluir o fluxo.
+            </p>
+          </div>
+
+          <!-- 1. Resumo do plano escolhido, valor e prazo/vigência -->
+          <div class="p-4 rounded-2xl bg-prudeBg border border-slate-200/90 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <span class="block text-[11px] font-semibold text-slate-500">Plano escolhido</span>
+              <span id="checkout-plan-name" class="text-sm sm:text-base font-extrabold text-prudeNavy">Plano Anual</span>
+            </div>
+            <div>
+              <span class="block text-[11px] font-semibold text-slate-500">Valor</span>
+              <span id="checkout-plan-price" class="text-sm sm:text-base font-extrabold text-prudeTeal">R$ 550,00</span>
+            </div>
+            <div>
+              <span class="block text-[11px] font-semibold text-slate-500">Prazo / Vigência</span>
+              <span id="checkout-plan-validity" class="text-sm sm:text-base font-extrabold text-prudeNavy">12 meses</span>
+            </div>
+          </div>
+
+          <!-- 2. Forma de pagamento demonstrativa -->
+          <div class="space-y-3">
+            <label class="block text-xs font-bold text-slate-600">Escolha a forma de pagamento</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <button
+                id="pay-method-pix"
+                type="button"
+                onclick="selectPaymentMethod('Pix')"
+                class="p-3.5 rounded-xl border-2 border-prudeBlue bg-prudeMint/15 text-left transition cursor-pointer"
+              >
+                <span class="block text-sm font-extrabold text-prudeNavy">Pix</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Aprovação imediata (simulado)</span>
+              </button>
+
+              <button
+                id="pay-method-boleto"
+                type="button"
+                onclick="selectPaymentMethod('Boleto Bancário')"
+                class="p-3.5 rounded-xl border border-slate-200 hover:border-prudeBlue text-left transition cursor-pointer"
+              >
+                <span class="block text-sm font-extrabold text-prudeNavy">Boleto Bancário</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Compensação em até 2 dias úteis</span>
+              </button>
+
+              <button
+                id="pay-method-cartao"
+                type="button"
+                onclick="selectPaymentMethod('Cartão de Crédito')"
+                class="p-3.5 rounded-xl border border-slate-200 hover:border-prudeBlue text-left transition cursor-pointer"
+              >
+                <span class="block text-sm font-extrabold text-prudeNavy">Cartão de Crédito</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Em até 12x (gateway inativo)</span>
+              </button>
+
+              <button
+                id="pay-method-link"
+                type="button"
+                onclick="selectPaymentMethod('Link de Pagamento')"
+                class="p-3.5 rounded-xl border border-slate-200 hover:border-prudeBlue text-left transition cursor-pointer"
+              >
+                <span class="block text-sm font-extrabold text-prudeNavy">Link de Pagamento</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Envio por WhatsApp ou e-mail</span>
+              </button>
+            </div>
+
+            <!-- Aviso explícito de segurança e caráter acadêmico -->
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-prudeNavy">
+              <strong>Ambiente de demonstração acadêmica:</strong> Os campos abaixo simulam o checkout de uma empresa online real. <strong>Não insira números reais de cartão ou documentos verdadeiros</strong> — nenhuma transação será processada.
+            </div>
+          </div>
+
+          <!-- 3. Dados do pagador + Campos dinâmicos por tipo de pagamento -->
+          <form id="checkout-form" onsubmit="confirmDemoSubscription(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="checkout-client-name" class="block text-xs font-bold text-slate-600 mb-1">Nome completo do titular</label>
+                <input
+                  id="checkout-client-name"
+                  type="text"
+                  required
+                  placeholder="Ex.: João da Silva (fictício)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-prudeBlue"
+                />
+              </div>
+
+              <div>
+                <label for="checkout-client-contact" class="block text-xs font-bold text-slate-600 mb-1">E-mail ou WhatsApp para recibo</label>
+                <input
+                  id="checkout-client-contact"
+                  type="text"
+                  required
+                  placeholder="Ex.: joao.demo@email.com ou (42) 99900-0000"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-prudeBlue"
+                />
+              </div>
+            </div>
+
+            <!-- Campos dinâmicos conforme a modalidade selecionada -->
+            <div id="payment-dynamic-fields" class="p-4 sm:p-5 rounded-2xl bg-prudeBg border border-slate-200 space-y-4"></div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-1">
+              <button
+                type="button"
+                onclick="backToPlans()"
+                class="px-5 py-3 rounded-xl border border-slate-300 text-prudeNavy font-bold text-sm hover:bg-slate-50 transition cursor-pointer"
+              >
+                Voltar aos planos
+              </button>
+              <button
+                id="checkout-submit-btn"
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-prudeBlue text-white font-bold text-sm hover:bg-prudeNavy transition shadow-xs cursor-pointer"
+              >
+                Finalizar pagamento (Demonstração)
+              </button>
+            </div>
+          </form>
+
+          <!-- Comprovante / Boleto / Pix / Cartão gerado (sem validade) -->
+          <div id="checkout-confirmation" class="hidden space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SEÇÃO 3: Indique                                                    -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-indique" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-prudeNavy">Indique</h2>
+          <p class="text-sm text-slate-600">Indique um prestador com aviso prévio ou solicite a visita da nossa equipe.</p>
+        </div>
+        <button
+          type="button"
+          onclick="navigateTo('inicio')"
+          class="text-xs font-semibold text-prudeBlue hover:underline self-start sm:self-auto cursor-pointer"
+        >
+          ← Voltar ao início
+        </button>
+      </div>
+
+      <!-- Linha do tempo de 3 passos -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-prudeBlue text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+          <div>
+            <p class="text-xs font-extrabold text-prudeNavy">Aviso prévio</p>
+            <p class="text-xs text-slate-500">Registramos o contato e combinamos antes de ir.</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-prudeBlue text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+          <div>
+            <p class="text-xs font-extrabold text-prudeNavy">Visita presencial</p>
+            <p class="text-xs text-slate-500">Avaliamos o serviço e o atendimento na prática.</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-prudeTeal text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+          <div>
+            <p class="text-xs font-extrabold text-prudeNavy">Publicação</p>
+            <p class="text-xs text-slate-500">Aprovados entram na plataforma com selo.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário enxuto -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl">
+          <button
+            id="indique-mode-cliente"
+            type="button"
+            onclick="setIndiqueMode('cliente')"
+            class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-prudeBlue text-white transition cursor-pointer"
+          >
+            Indicar alguém (com aviso prévio)
+          </button>
+          <button
+            id="indique-mode-prestador"
+            type="button"
+            onclick="setIndiqueMode('prestador')"
+            class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-prudeNavy hover:bg-white/70 transition cursor-pointer"
+          >
+            Chamar equipe para visita
+          </button>
+        </div>
+
+        <form id="indique-form" onsubmit="submitIndique(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="indique-nome" class="block text-xs font-bold text-slate-600 mb-1">Nome do prestador</label>
+            <input
+              id="indique-nome"
+              type="text"
+              required
+              placeholder="Ex.: Salão da Dona Maria"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-prudeBlue"
+            />
+          </div>
+
+          <div>
+            <label for="indique-servico" class="block text-xs font-bold text-slate-600 mb-1">Tipo de serviço</label>
+            <select
+              id="indique-servico"
+              onchange="toggleIndiqueOutro(this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-prudeBlue"
+            >
+              <option value="Cabelo & Barbearia">1. Cabelo & Barbearia</option>
+              <option value="Manicure & Estética">2. Manicure & Estética</option>
+              <option value="Pedreiro & Alvenaria">3. Pedreiro & Alvenaria</option>
+              <option value="Pintor Residencial">4. Pintor Residencial</option>
+              <option value="Eletricista & Hidráulica">5. Eletricista & Hidráulica</option>
+              <option value="Táxi & Corridas Locais">6. Táxi & Corridas Locais</option>
+              <option value="Fretes & Mudanças">7. Fretes & Mudanças</option>
+              <option value="Diarista & Limpeza">8. Diarista & Limpeza</option>
+              <option value="Jardinagem & Roçada">9. Jardinagem & Roçada</option>
+              <option value="Costura & Ajustes">10. Costura & Ajustes</option>
+              <option value="Montador de Móveis">11. Montador de Móveis</option>
+              <option value="Conserto de Eletrodomésticos">12. Conserto de Eletrodomésticos</option>
+              <option value="Outros">13. Outros (especificar)</option>
+            </select>
+
+            <!-- Barra extra quando seleciona "Outros" -->
+            <div id="indique-outro-wrapper" class="hidden mt-2">
+              <input
+                id="indique-outro-texto"
+                type="text"
+                placeholder="Escreva qual é o tipo de serviço..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-prudeTeal bg-prudeMint/10 text-sm focus:outline-none focus:border-prudeBlue"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="indique-bairro" class="block text-xs font-bold text-slate-600 mb-1">Bairro em Prudentópolis</label>
+            <input
+              id="indique-bairro"
+              type="text"
+              required
+              placeholder="Ex.: Centro / Vila Nova"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-prudeBlue"
+            />
+          </div>
+
+          <div>
+            <label for="indique-obs" class="block text-xs font-bold text-slate-600 mb-1">Contato / Melhor horário para visita</label>
+            <input
+              id="indique-obs"
+              type="text"
+              required
+              placeholder="Ex.: Avisar antes • Período da tarde"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-prudeBlue"
+            />
+          </div>
+
+          <div class="sm:col-span-2 flex justify-end pt-1">
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-prudeBlue text-white font-bold text-sm hover:bg-prudeNavy transition cursor-pointer"
+            >
+              Enviar solicitação
+            </button>
+          </div>
+        </form>
+
+        <div id="indique-feedback" class="hidden p-4 rounded-2xl bg-prudeMint/20 border border-prudeTeal/40 text-sm text-prudeNavy"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SEÇÃO 4: Contatos e mais informações                                -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-contatos" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-prudeNavy">Contatos e mais informações</h2>
+          <p class="text-sm text-slate-600">Responsáveis, atendimento e horário, regras de pagamento e transparência.</p>
+        </div>
+        <button
+          type="button"
+          onclick="navigateTo('inicio')"
+          class="text-xs font-semibold text-prudeBlue hover:underline self-start sm:self-auto cursor-pointer"
+        >
+          ← Voltar ao início
+        </button>
+      </div>
+
+      <!-- 2 blocos diretos: Atendimento e horário & Pagamento e pós-venda -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold text-prudeNavy">Atendimento e horário</h3>
+            <p class="text-xs text-slate-500">Canais de contato dos responsáveis em Prudentópolis - PR</p>
+          </div>
+
+          <!-- Contatos dos dois fundadores -->
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-prudeBg border border-slate-200/80">
+              <p class="font-bold text-prudeNavy">Marcos Roberto da Silva</p>
+              <p class="text-slate-600 mt-0.5">Tel./WhatsApp: (42) 99904-5083</p>
+              <p class="text-slate-600 break-all">E-mail: robertodasilvamarcos02@gmail.com</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-prudeBg border border-slate-200/80">
+              <p class="font-bold text-prudeNavy">Bruna Esthepanny de Santana Lima</p>
+              <p class="text-slate-600 mt-0.5">Tel./WhatsApp: (42) 99912-0967</p>
+              <p class="text-slate-600 break-all">E-mail: brunaesthefanny@icloud.com</p>
+            </div>
+          </div>
+
+          <!-- Horários separados: equipe vs prestadores + CNPJ ilustrativo -->
+          <div class="space-y-2 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3">
+            <p>
+              <strong class="text-prudeNavy">Atendimento da equipe Achei em Prude:</strong><br />
+              Segunda a sexta, das 9h às 11h30 e das 13h30 às 17h00.<br />
+              <span class="text-slate-500">Fechado aos fins de semana e feriados.</span>
+            </p>
+            <p>
+              <strong class="text-prudeNavy">Atendimento dos serviços aos clientes:</strong><br />
+              Definido conforme a agenda e disponibilidade de cada prestador.
+            </p>
+            <p class="pt-1 text-xs text-slate-500">
+              <strong class="text-prudeNavy">CNPJ:</strong> 48.739.215/0001-64 <span class="text-[11px] text-slate-400">(Ilustrativo — demonstração acadêmica)</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-base font-extrabold text-prudeNavy">Pagamento e pós-venda</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Os pagamentos dos serviços são feitos <strong>diretamente ao próprio prestador</strong>. A receita da Achei em Prude vem dos planos (mensal, semestral e anual), sendo o cashback exclusivo do plano anual por metas atingidas no ano.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Após o atendimento, o cliente pode relatar sua experiência e nossa equipe reavalia o prestador caso haja qualquer problema.
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-prudeMint/15 border border-prudeTeal/30 text-xs text-prudeNavy space-y-1">
+            <p><strong>Demonstração acadêmica:</strong> Preços, agendamentos, conversas e contatos são fictícios, sem cobrança real.</p>
+            <p class="text-slate-600">Este protótipo contou com apoio de Inteligência Artificial na etapa de formulação e estruturação das telas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Dúvidas Frequentes -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+        <h3 class="text-base font-extrabold text-prudeNavy">Dúvidas frequentes</h3>
+        <div id="faq-container" class="space-y-2"></div>
+      </div>
+
+      <!-- Privacidade & Créditos -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-2 text-xs text-slate-600">
+        <h3 class="text-sm font-extrabold text-prudeNavy">Política de privacidade e transparência</h3>
+        <p class="leading-relaxed">
+          Conforme a LGPD e o Código de Defesa do Consumidor (CDC), não coletamos dados de cartão nem dados pessoais sensíveis. As simulações de reserva e login têm caráter demonstrativo acadêmico.
+        </p>
+        <div class="pt-3 border-t border-slate-100 space-y-1">
+          <p class="font-bold text-prudeNavy">
+            Marcos Roberto da Silva &amp; Bruna Esthepanny de Santana Lima
+          </p>
+          <p class="text-slate-500">
+            1º Ano de Administração — Campus Avançado de Prudentópolis | Negócios Digitais — Prof.ª Carla Cristiane Sokulski
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SEÇÃO 5: Login do Cliente e Minhas Reservas                         -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-conta" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-prudeNavy">Área do cliente e reservas</h2>
+          <p class="text-sm text-slate-600">Entre com seu e-mail para consultar ou gerenciar suas reservas simuladas.</p>
+        </div>
+        <button
+          type="button"
+          onclick="navigateTo('inicio')"
+          class="text-xs font-semibold text-prudeBlue hover:underline self-start sm:self-auto cursor-pointer"
+        >
+          ← Voltar ao início
+        </button>
+      </div>
+
+      <!-- Tela de Login quando desconectado -->
+      <div id="auth-login-box" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 max-w-lg mx-auto space-y-5">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-prudeMint/25 text-prudeNavy">
+            Acesso demonstrativo
+          </span>
+          <h3 class="text-lg font-extrabold text-prudeNavy mt-1">Entrar na sua conta</h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Informe um nome e e-mail para vincular e visualizar as reservas feitas por este cliente.
+          </p>
+        </div>
+
+        <form onsubmit="handleClientLogin(event)" class="space-y-4">
+          <div>
+            <label for="login-name" class="block text-xs font-bold text-slate-600 mb-1">Seu nome</label>
+            <input
+              id="login-name"
+              type="text"
+              required
+              placeholder="Ex.: Maria Oliveira"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-prudeBlue"
+            />
+          </div>
+
+          <div>
+            <label for="login-email" class="block text-xs font-bold text-slate-600 mb-1">Seu e-mail</label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              placeholder="Ex.: maria@email.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-prudeBlue"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-5 rounded-xl bg-prudeBlue text-white font-bold text-sm hover:bg-prudeNavy transition shadow-xs cursor-pointer"
+          >
+            Entrar e ver minhas reservas
+          </button>
+        </form>
+      </div>
+
+      <!-- Painel do Cliente Logado + Lista de Reservas Salvas -->
+      <div id="auth-dashboard-box" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-prudeTeal">Cliente conectado</span>
+            <h3 id="logged-user-name" class="text-lg font-extrabold text-prudeNavy">Cliente</h3>
+            <p id="logged-user-email" class="text-xs text-slate-500">cliente@email.com</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="navigateTo('encontre')"
+              class="px-4 py-2.5 rounded-xl bg-prudeBlue text-white font-bold text-xs hover:bg-prudeNavy transition cursor-pointer"
+            >
+              + Nova reserva de serviço
+            </button>
+            <button
+              type="button"
+              onclick="handleClientLogout()"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 text-prudeNavy font-bold text-xs hover:bg-slate-50 transition cursor-pointer"
+            >
+              Sair da conta
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-base font-extrabold text-prudeNavy">Minhas reservas salvas</h4>
+            <span id="bookings-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-prudeMint/25 text-prudeNavy">
+              0 reservas
+            </span>
+          </div>
+
+          <div id="saved-bookings-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE SOLICITAÇÃO / AGENDAMENTO DEMONSTRATIVO                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-name"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-prudeNavy/60 p-4 backdrop-blur-xs"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="modal-cat" class="text-xs font-bold text-prudeTeal">Categoria</span>
+          <h3 id="modal-name" class="text-lg font-extrabold text-prudeNavy">Prestador</h3>
+          <p id="modal-sub" class="text-xs text-slate-500 mt-0.5">Bairro • Preço</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal()"
+          aria-label="Fechar janela"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-prudeNavy font-bold text-sm cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="submitModal(event)" class="space-y-3">
+        <!-- Identificação automática se logado, ou rápida caso não esteja logado -->
+        <div id="modal-guest-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="modal-client-name" class="block text-xs font-bold text-slate-600 mb-1">Seu nome</label>
+            <input
+              id="modal-client-name"
+              type="text"
+              required
+              placeholder="Ex.: Maria Oliveira"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-prudeBlue"
+            />
+          </div>
+          <div>
+            <label for="modal-client-email" class="block text-xs font-bold text-slate-600 mb-1">Seu e-mail (para salvar)</label>
+            <input
+              id="modal-client-email"
+              type="email"
+              required
+              placeholder="maria@email.com"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-prudeBlue"
+            />
+          </div>
+        </div>
+
+        <div id="modal-logged-banner" class="hidden px-3 py-2 rounded-xl bg-prudeMint/20 border border-prudeTeal/30 text-xs text-prudeNavy">
+          Salvando reserva na conta de <strong id="modal-logged-label"></strong>
+        </div>
+
+        <div>
+          <label for="modal-service-desc" class="block text-xs font-bold text-slate-600 mb-1">O que você precisa?</label>
+          <input
+            id="modal-service-desc"
+            type="text"
+            required
+            placeholder="Ex.: Corte de cabelo ou orçamento de pintura"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-prudeBlue"
+          />
+        </div>
+
+        <div>
+          <label for="modal-when" class="block text-xs font-bold text-slate-600 mb-1">Preferência de turno</label>
+          <select
+            id="modal-when"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-prudeBlue"
+          >
+            <option value="Manhã">Manhã</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Fim de tarde / Noite">Fim de tarde / Noite</option>
+            <option value="A combinar">A combinar com o prestador</option>
+          </select>
+        </div>
+
+        <p class="text-[11px] text-slate-500 bg-prudeBg p-2.5 rounded-xl border border-slate-200">
+          Demonstração acadêmica: a reserva fica salva na aba <strong>Entrar / Minhas reservas</strong> vinculada ao seu e-mail.
+        </p>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-prudeNavy hover:bg-slate-50 cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-prudeBlue text-white text-xs font-bold hover:bg-prudeNavy transition cursor-pointer"
+          >
+            Confirmar e salvar reserva
+          </button>
+        </div>
+      </form>
+
+      <div id="modal-result" class="hidden p-3 rounded-xl bg-prudeMint/20 border border-prudeTeal/40 text-xs text-prudeNavy space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BADGE FIXO NO CANTO INFERIOR ESQUERDO: PRUDENTÓPOLIS - PR + DATA/HORA -->
+  <!-- ===================================================================== -->
+  <div
+    aria-label="Localização, data e horário atual"
+    class="fixed bottom-3 left-3 z-40 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-prudeNavy/95 text-white text-xs font-semibold shadow-lg border border-white/15 backdrop-blur-xs"
+  >
+    <span class="w-2 h-2 rounded-full bg-prudeMint animate-pulse"></span>
+    <span>Prudentópolis - PR</span>
+    <span class="text-white/40">|</span>
+    <span id="live-date" class="text-slate-200 font-medium">--/--/----</span>
+    <span class="text-white/40">|</span>
+    <time id="live-clock" class="font-mono text-prudeMint font-bold">--:--:--</time>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS                                                               -->
+  <!-- ===================================================================== -->
+  <script>
+    const CATEGORIES = [
+      'Todos',
+      'Cabelo & Barbearia',
+      'Manicure & Estética',
+      'Pedreiro & Alvenaria',
+      'Pintor Residencial',
+      'Eletricista & Hidráulica',
+      'Táxi & Corridas Locais',
+      'Fretes & Mudanças',
+      'Diarista & Limpeza',
+      'Jardinagem & Roçada',
+      'Costura & Ajustes',
+      'Montador de Móveis',
+      'Conserto de Eletrodomésticos',
+    ];
+
+    // Rostos ilustrados em SVG para cada prestador
+    const AVATARS = {
+      cleide: `<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shrink-0 border border-slate-200" aria-hidden="true">
+        <rect width="64" height="64" fill="#E0F7F4"/>
+        <path d="M16 28c0-10 7-17 16-17s16 7 16 17v12H16V28z" fill="#3B2314"/>
+        <circle cx="32" cy="30" r="11" fill="#F2C6A0"/>
+        <circle cx="28.5" cy="29" r="1.4" fill="#0D1B4C"/>
+        <circle cx="35.5" cy="29" r="1.4" fill="#0D1B4C"/>
+        <path d="M28.5 34c2 2 5 2 7 0" stroke="#9E4747" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M14 58c2-9 9-14 18-14s16 5 18 14" fill="#2A9D8F"/>
+      </svg>`,
+      paty: `<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shrink-0 border border-slate-200" aria-hidden="true">
+        <rect width="64" height="64" fill="#FDECEF"/>
+        <circle cx="32" cy="14" r="6" fill="#1F1A17"/>
+        <path d="M20 28c0-8 5-14 12-14s12 6 12 14" fill="#1F1A17"/>
+        <circle cx="32" cy="30" r="11" fill="#D99B72"/>
+        <circle cx="28.5" cy="29" r="1.4" fill="#0D1B4C"/>
+        <circle cx="35.5" cy="29" r="1.4" fill="#0D1B4C"/>
+        <path d="M28.5 34.5c2.2 1.8 4.8 1.8 7 0" stroke="#8C2D46" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M14 58c2-9 9-14 18-14s16 5 18 14" fill="#003B73"/>
+      </svg>`,
+      tonho: `<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shrink-0 border border-slate-200" aria-hidden="true">
+        <rect width="64" height="64" fill="#EEF2F7"/>
+        <circle cx="32" cy="31" r="11.5" fill="#E5B289"/>
+        <path d="M21 24c2-6 20-6 22 0" fill="#6B7280"/>
+        <path d="M26 35h12" stroke="#6B7280" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="28.5" cy="29.5" r="1.4" fill="#0D1B4C"/>
+        <circle cx="35.5" cy="29.5" r="1.4" fill="#0D1B4C"/>
+        <path d="M14 58c2-9 9-14 18-14s16 5 18 14" fill="#D97706"/>
+      </svg>`,
+      zecarlos: `<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shrink-0 border border-slate-200" aria-hidden="true">
+        <rect width="64" height="64" fill="#E6F4FA"/>
+        <circle cx="32" cy="31" r="11" fill="#F1C29B"/>
+        <path d="M20 25c0-6 5-10 12-10s12 4 12 10H20z" fill="#0D1B4C"/>
+        <rect x="20" y="23" width="26" height="3" rx="1.5" fill="#2A9D8F"/>
+        <circle cx="28.5" cy="30" r="1.4" fill="#0D1B4C"/>
+        <circle cx="35.5" cy="30" r="1.4" fill="#0D1B4C"/>
+        <path d="M28.5 35c2 1.6 5 1.6 7 0" stroke="#7C3F2C" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M14 58c2-9 9-14 18-14s16 5 18 14" fill="#003B73"/>
+      </svg>`,
+      valdir: `<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shrink-0 border border-slate-200" aria-hidden="true">
+        <rect width="64" height="64" fill="#ECFDF5"/>
+        <circle cx="32" cy="31" r="11" fill="#C68863"/>
+        <path d="M21 26c0-7 5-12 11-12s11 5 11 12" fill="#27272A"/>
+        <rect x="24.5" y="27.5" width="6" height="4.5" rx="1" stroke="#0D1B4C" stroke-width="1.4" fill="none"/>
+        <rect x="33.5" y="27.5" width="6" height="4.5" rx="1" stroke="#0D1B4C" stroke-width="1.4" fill="none"/>
+        <line x1="30.5" y1="29.5" x2="33.5" y2="29.5" stroke="#0D1B4C" stroke-width="1.4"/>
+        <path d="M28.5 35.5c2 1.5 5 1.5 7 0" stroke="#4A2511" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M14 58c2-9 9-14 18-14s16 5 18 14" fill="#2A9D8F"/>
+      </svg>`,
+    };
+
+    const PROVIDERS = [
+      {
+        id: '1',
+        fullName: 'Cleide Aparecida dos Santos',
+        nickname: 'Conhecida como: Cleide do Salão',
+        whatsapp: '(42) 99900-1122 (Fictício)',
+        avatarKey: 'cleide',
+        category: 'Cabelo & Barbearia',
+        neighborhood: 'Vila Nova',
+        price: 'A partir de R$ 45',
+        scheduleHint: 'Seg a Sáb • 08h30 às 19h',
+        getRoutine: (day, hour) => {
+          if (day === 0) return { label: 'Folga de domingo • Agenda abre amanhã 08h30', online: false };
+          if (hour >= 8 && hour < 12) return { label: 'Atendendo no salão agora • Horário livre pela manhã', online: true };
+          if (hour >= 12 && hour < 13) return { label: 'Pausa de almoço • Retorna às 13h30', online: false };
+          if (hour >= 13 && hour < 19) return { label: 'Em atendimento na Vila Nova • Responde rápido', online: true };
+          return { label: 'Salão fechado agora • Agendamentos para amanhã', online: false };
+        },
+      },
+      {
+        id: '2',
+        fullName: 'Patrícia Fernanda Oliveira',
+        nickname: 'Conhecida como: Paty das Unhas',
+        whatsapp: '(42) 99900-2233 (Fictício)',
+        avatarKey: 'paty',
+        category: 'Manicure & Estética',
+        neighborhood: 'Centro',
+        price: 'R$ 35 a R$ 60',
+        scheduleHint: 'Ter a Sáb • 09h às 18h30',
+        getRoutine: (day, hour) => {
+          if (day === 0 || day === 1) return { label: 'Folga (Dom/Seg) • Atende a partir de terça 09h', online: false };
+          if (hour >= 9 && hour < 18) return { label: 'Com cliente em mesa • Próximo encaixe em ~40 min', online: true };
+          return { label: 'Fora do expediente • Responde mensagens amanhã', online: false };
+        },
+      },
+      {
+        id: '3',
+        fullName: 'Antônio Carlos Kowalski',
+        nickname: 'Conhecido como: Seu Tonho Pedreiro',
+        whatsapp: '(42) 99900-3344 (Fictício)',
+        avatarKey: 'tonho',
+        category: 'Pedreiro & Alvenaria',
+        neighborhood: 'Jardim das Flores',
+        price: 'Orçamento sem compromisso',
+        scheduleHint: 'Seg a Sex • 07h30 às 17h30',
+        getRoutine: (day, hour) => {
+          if (day === 0 || day === 6) return { label: 'Fim de semana • Visitas para orçamento na segunda', online: false };
+          if (hour >= 7 && hour < 12) return { label: 'Em obra no período da manhã • Orçamentos após 17h', online: true };
+          if (hour >= 12 && hour < 13) return { label: 'Horário de almoço • Disponível para ligação', online: true };
+          if (hour >= 13 && hour < 18) return { label: 'Em obra • Passa para orçamento no fim da tarde', online: true };
+          return { label: 'Encerrou a obra de hoje • Faz orçamentos até 19h', online: false };
+        },
+      },
+      {
+        id: '4',
+        fullName: 'José Carlos Myszka',
+        nickname: 'Conhecido como: Zé Carlos do Ponto da Rodoviária',
+        whatsapp: '(42) 99900-4455 (Fictício)',
+        avatarKey: 'zecarlos',
+        category: 'Táxi & Corridas Locais',
+        neighborhood: 'Centro / Rodoviária',
+        price: 'Corridas a partir de R$ 18',
+        scheduleHint: 'Todos os dias • 06h às 23h',
+        getRoutine: (day, hour) => {
+          if (hour >= 6 && hour < 9) return { label: 'No ponto da Rodoviária • Chegada de ônibus', online: true };
+          if (hour >= 9 && hour < 14) return { label: 'Rodando pelo Centro • Livre para corridas locais', online: true };
+          if (hour >= 14 && hour < 19) return { label: 'Atendendo corridas e viagens curtas na região', online: true };
+          if (hour >= 19 && hour < 23) return { label: 'Plantão noturno ativo • Chega em ~10 min', online: true };
+          return { label: 'Descanso da madrugada • Volta às 06h00', online: false };
+        },
+      },
+      {
+        id: '5',
+        fullName: 'Valdir Rodrigues da Luz',
+        nickname: 'Conhecido como: Valdir Faz-Tudo',
+        whatsapp: '(42) 99900-5566 (Fictício)',
+        avatarKey: 'valdir',
+        category: 'Eletricista & Hidráulica',
+        neighborhood: 'São João',
+        price: 'A partir de R$ 50',
+        scheduleHint: 'Seg a Sáb • 08h às 18h',
+        getRoutine: (day, hour) => {
+          if (day === 0) return { label: 'Domingo apenas emergências combinadas', online: false };
+          if (hour >= 8 && hour < 12) return { label: 'Atendendo chamados na região do São João', online: true };
+          if (hour >= 12 && hour < 13) return { label: 'Intervalo de almoço • Retorna às 13h30', online: false };
+          if (hour >= 13 && hour < 18) return { label: 'Rota da tarde aberta para pequenos reparos', online: true };
+          return { label: 'Expediente encerrado • Agende para amanhã cedo', online: false };
+        },
+      },
+    ];
+
+    const FAQS = [
+      {
+        q: 'Como vocês garantem a qualidade dos prestadores?',
+        a: 'Nossa equipe realiza uma visita presencial prévia antes de aprovar qualquer profissional, conferindo compromisso, clareza de preço e atendimento.',
+      },
+      {
+        q: 'Como funciona o retorno (cashback) no plano anual?',
+        a: 'O retorno é exclusivo do plano anual e não acumula a cada uso avulso. Ao atingir metas fixas dentro do ano (5, 10 ou 15+ usos, limitado a R$ 110,00 no ano), o cliente escolhe quando resgatar o saldo.',
+      },
+      {
+        q: 'E se eu precisar remarcar ou tiver algum problema com o serviço contratado?',
+        a: 'Como o combinado e o pagamento são feitos direto com o prestador, você pode remarcar diretamente com ele. Se houver qualquer falha no atendimento, basta avisar nossa equipe para reavaliarmos a permanência do profissional na plataforma.',
+      },
+    ];
+
+    const PLANS_DATA = {
+      mensal: {
+        name: 'Plano Mensal',
+        priceText: 'R$ 59,90/mês',
+        checkoutPrice: 'R$ 59,90',
+        validity: '30 dias (renovação mensal)',
+      },
+      semestral: {
+        name: 'Plano Semestral',
+        priceText: 'R$ 319,00/semestre',
+        checkoutPrice: 'R$ 319,00',
+        validity: '6 meses (180 dias)',
+      },
+      anual: {
+        name: 'Plano Anual',
+        priceText: 'R$ 550,00/ano',
+        checkoutPrice: 'R$ 550,00',
+        validity: '12 meses (365 dias) • Inclui cashback por metas',
+      },
+    };
+
+    let activeCategory = 'Todos';
+    let selectedPlanKey = 'anual';
+    let selectedPaymentMethod = 'Pix';
+    let indiqueMode = 'cliente';
+    let activeProvider = null;
+
+    // Estado em memória para login de clientes e suas reservas salvas
+    let currentClient = null; // { name, email }
+    const clientBookingsStore = {
+      'maria@email.com': {
+        name: 'Maria Oliveira',
+        bookings: [
+          {
+            id: 'res-demo-1',
+            providerName: 'Cleide Aparecida dos Santos (Cleide do Salão)',
+            category: 'Cabelo & Barbearia',
+            description: 'Corte e escova (exemplo pré-cadastrado)',
+            shift: 'Tarde',
+            createdAt: '01/12/2026',
+            status: 'Confirmada (Demonstração)',
+          },
+        ],
+      },
+    };
+
+    // Navegação entre Início e as 5 seções
+    function navigateTo(view) {
+      const views = ['inicio', 'encontre', 'planos', 'indique', 'contatos', 'conta'];
+      views.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (navBtn) {
+          const extraSpan = v === 'conta' ? ' col-span-2 sm:col-span-1' : '';
+          if (v === view) {
+            navBtn.className = `nav-item${extraSpan} py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-tight transition bg-prudeMint text-prudeNavy shadow-xs cursor-pointer`;
+          } else {
+            navBtn.className = `nav-item${extraSpan} py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-tight transition text-white/90 hover:bg-white/15 cursor-pointer`;
+          }
+        }
+      });
+
+      if (view === 'planos') {
+        backToPlans();
+      }
+      if (view === 'conta') {
+        renderClientAccount();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Renderização das categorias e prestadores (Serviços oferecidos)
+    function renderCategories() {
+      const container = document.getElementById('category-pills');
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map((cat, idx) => {
+        const label = idx === 0 ? 'Todos os serviços' : `${idx}. ${cat}`;
+        const active = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+              active
+                ? 'bg-prudeBlue text-white shadow-xs'
+                : 'bg-white text-prudeNavy border border-slate-200 hover:border-prudeBlue'
+            }"
+          >
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProviders();
+    }
+
+    function renderProviders() {
+      const container = document.getElementById('providers-list');
+      if (!container) return;
+
+      const now = new Date();
+      const day = now.getDay();
+      const hour = now.getHours();
+
+      const filtered = activeCategory === 'Todos'
+        ? PROVIDERS
+        : PROVIDERS.filter((p) => p.category === activeCategory);
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-6 border border-slate-200 text-center space-y-2">
+            <p class="text-sm font-bold text-prudeNavy">Ainda não há prestadores cadastrados nesta categoria na demonstração.</p>
+            <p class="text-xs text-slate-500">Você pode sugerir um profissional local na aba <strong>Indique</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((p) => {
+          const routine = p.getRoutine(day, hour);
+          const statusStyle = routine.online
+            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+            : 'bg-slate-100 text-slate-600 border-slate-200';
+          const dotStyle = routine.online ? 'bg-emerald-500' : 'bg-slate-400';
+
+          return `
+            <article class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between gap-4 shadow-2xs">
+              <div class="space-y-3">
+                <div class="flex items-start gap-3.5">
+                  ${AVATARS[p.avatarKey] || ''}
+                  <div class="min-w-0 flex-1">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-prudeMint/25 text-prudeNavy">
+                      ${p.category}
+                    </span>
+                    <h3 class="text-base font-extrabold text-prudeNavy mt-1 leading-snug">${p.fullName}</h3>
+                    <p class="text-xs font-semibold text-prudeTeal">${p.nickname}</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+                  <span><strong>Bairro:</strong> ${p.neighborhood}</span>
+                  <span>•</span>
+                  <span><strong>Valor:</strong> ${p.price}</span>
+                </div>
+
+                <p class="text-xs text-slate-600"><strong>WhatsApp:</strong> <span class="font-mono text-prudeNavy font-semibold">${p.whatsapp}</span></p>
+
+                <p class="text-xs text-slate-500"><strong>Agenda habitual:</strong> ${p.scheduleHint}</p>
+
+                <div class="px-3 py-2 rounded-xl border text-xs font-medium flex items-center gap-2 ${statusStyle}">
+                  <span class="w-2 h-2 rounded-full shrink-0 ${dotStyle}"></span>
+                  <span>${routine.label}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="openModal('${p.id}')"
+                class="w-full py-2.5 px-4 rounded-xl bg-prudeBlue text-white font-bold text-xs sm:text-sm hover:bg-prudeNavy transition cursor-pointer"
+              >
+                Solicitar orçamento / reservar
+              </button>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Login e visualização de reservas do cliente
+    function updateNavAccountLabel() {
+      const navConta = document.getElementById('nav-conta');
+      if (!navConta) return;
+      if (currentClient) {
+        const firstName = currentClient.name.split(' ')[0];
+        navConta.textContent = `Olá, ${firstName} (Reservas)`;
+      } else {
+        navConta.textContent = 'Entrar / Minhas reservas';
+      }
+    }
+
+    function handleClientLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('login-name').value.trim();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      if (!name || !email) return;
+
+      if (!clientBookingsStore[email]) {
+        clientBookingsStore[email] = { name, bookings: [] };
+      } else {
+        clientBookingsStore[email].name = name;
+      }
+
+      currentClient = { name, email };
+      updateNavAccountLabel();
+      renderClientAccount();
+    }
+
+    function handleClientLogout() {
+      currentClient = null;
+      updateNavAccountLabel();
+      renderClientAccount();
+    }
+
+    function cancelSavedBooking(bookingId) {
+      if (!currentClient) return;
+      const record = clientBookingsStore[currentClient.email];
+      if (!record) return;
+      record.bookings = record.bookings.filter((b) => b.id !== bookingId);
+      renderClientAccount();
+    }
+
+    function renderClientAccount() {
+      const loginBox = document.getElementById('auth-login-box');
+      const dashBox = document.getElementById('auth-dashboard-box');
+      if (!loginBox || !dashBox) return;
+
+      if (!currentClient) {
+        loginBox.classList.remove('hidden');
+        dashBox.classList.add('hidden');
+        return;
+      }
+
+      loginBox.classList.add('hidden');
+      dashBox.classList.remove('hidden');
+
+      document.getElementById('logged-user-name').textContent = currentClient.name;
+      document.getElementById('logged-user-email').textContent = currentClient.email;
+
+      const record = clientBookingsStore[currentClient.email] || { bookings: [] };
+      const bookings = record.bookings;
+      document.getElementById('bookings-count-badge').textContent = `${bookings.length} ${bookings.length === 1 ? 'reserva' : 'reservas'}`;
+
+      const listEl = document.getElementById('saved-bookings-list');
+      if (!bookings.length) {
+        listEl.innerHTML = `
+          <div class="p-6 rounded-2xl bg-prudeBg border border-slate-200 text-center space-y-2">
+            <p class="text-sm font-bold text-prudeNavy">Nenhuma reserva salva nesta conta ainda.</p>
+            <p class="text-xs text-slate-500">Vá até <strong>Encontre o ideal (Serviços)</strong> e solicite um orçamento ou agendamento para vê-lo salvo aqui.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = bookings
+        .map(
+          (b) => `
+          <div class="p-4 rounded-2xl bg-prudeBg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-prudeTeal">${b.category}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">${b.status}</span>
+              </div>
+              <p class="text-sm font-extrabold text-prudeNavy">${b.providerName}</p>
+              <p class="text-xs text-slate-600"><strong>Serviço:</strong> ${b.description} • <strong>Turno:</strong> ${b.shift}</p>
+              <p class="text-[11px] text-slate-400">Registrado em ${b.createdAt}</p>
+            </div>
+            <button
+              type="button"
+              onclick="cancelSavedBooking('${b.id}')"
+              class="self-start sm:self-center px-3.5 py-2 rounded-xl border border-rose-200 bg-white text-rose-700 hover:bg-rose-50 text-xs font-bold transition cursor-pointer"
+            >
+              Cancelar reserva
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // Modal de solicitação
+    function openModal(id) {
+      const p = PROVIDERS.find((item) => item.id === id);
+      if (!p) return;
+      activeProvider = p;
+
+      document.getElementById('modal-cat').textContent = p.category;
+      document.getElementById('modal-name').textContent = `${p.fullName} (${p.nickname.replace('Conhecida como: ', '').replace('Conhecido como: ', '')})`;
+      document.getElementById('modal-sub').textContent = `${p.neighborhood} • ${p.price} • WhatsApp: ${p.whatsapp}`;
+      document.getElementById('modal-service-desc').value = '';
+      document.getElementById('modal-result').classList.add('hidden');
+
+      const guestFields = document.getElementById('modal-guest-fields');
+      const loggedBanner = document.getElementById('modal-logged-banner');
+      const nameInput = document.getElementById('modal-client-name');
+      const emailInput = document.getElementById('modal-client-email');
+
+      if (currentClient) {
+        guestFields.classList.add('hidden');
+        nameInput.required = false;
+        emailInput.required = false;
+        loggedBanner.classList.remove('hidden');
+        document.getElementById('modal-logged-label').textContent = `${currentClient.name} (${currentClient.email})`;
+      } else {
+        guestFields.classList.remove('hidden');
+        nameInput.required = true;
+        emailInput.required = true;
+        loggedBanner.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitModal(e) {
+      e.preventDefault();
+      if (!activeProvider) return;
+      const desc = document.getElementById('modal-service-desc').value.trim();
+      const when = document.getElementById('modal-when').value;
+
+      let clientName = currentClient ? currentClient.name : document.getElementById('modal-client-name').value.trim();
+      let clientEmail = currentClient ? currentClient.email : document.getElementById('modal-client-email').value.trim().toLowerCase();
+
+      if (!currentClient && clientName && clientEmail) {
+        currentClient = { name: clientName, email: clientEmail };
+        updateNavAccountLabel();
+      }
+
+      if (!clientBookingsStore[clientEmail]) {
+        clientBookingsStore[clientEmail] = { name: clientName, bookings: [] };
+      }
+
+      const todayStr = new Date().toLocaleDateString('pt-BR');
+      clientBookingsStore[clientEmail].bookings.unshift({
+        id: `res-${Date.now()}`,
+        providerName: `${activeProvider.fullName} (${activeProvider.nickname.replace('Conhecida como: ', '').replace('Conhecido como: ', '')})`,
+        category: activeProvider.category,
+        description: desc,
+        shift: when,
+        createdAt: todayStr,
+        status: 'Confirmada (Demonstração)',
+      });
+
+      const res = document.getElementById('modal-result');
+      res.classList.remove('hidden');
+      res.innerHTML = `
+        <p><strong>Reserva salva com sucesso!</strong> Pedido de <em>"${desc}"</em> (${when}) registrado para <strong>${activeProvider.fullName}</strong> na conta de <strong>${clientName}</strong>.</p>
+        <button
+          type="button"
+          onclick="closeModal(); navigateTo('conta');"
+          class="px-3.5 py-1.5 rounded-lg bg-prudeBlue text-white font-bold text-[11px] hover:bg-prudeNavy transition cursor-pointer"
+        >
+          Ver minhas reservas salvas →
+        </button>
+      `;
+    }
+
+    // Seleção dos planos e fluxo de pagamento demonstrativo
+    function selectPlan(planKey) {
+      selectedPlanKey = planKey;
+      const keys = ['mensal', 'semestral', 'anual'];
+
+      keys.forEach((key) => {
+        const card = document.getElementById(`plan-card-${key}`);
+        const badge = document.getElementById(`plan-badge-${key}`);
+        if (!card || !badge) return;
+
+        if (key === planKey) {
+          card.className = 'bg-white rounded-2xl p-5 border-2 border-prudeBlue shadow-xs flex flex-col justify-between transition cursor-pointer';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-prudeBlue text-white';
+          badge.textContent = 'Selecionado';
+        } else {
+          card.className = 'bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between transition cursor-pointer hover:border-prudeBlue/60';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500';
+          badge.textContent = 'Selecionar';
+        }
+      });
+
+      const plan = PLANS_DATA[planKey];
+      const summaryEl = document.getElementById('selected-plan-summary');
+      if (summaryEl && plan) {
+        summaryEl.textContent = `${plan.name} — ${plan.priceText}`;
+      }
+    }
+
+    function goToCheckout() {
+      const plan = PLANS_DATA[selectedPlanKey] || PLANS_DATA.anual;
+      document.getElementById('checkout-plan-name').textContent = plan.name;
+      document.getElementById('checkout-plan-price').textContent = plan.checkoutPrice;
+      document.getElementById('checkout-plan-validity').textContent = plan.validity;
+
+      document.getElementById('checkout-confirmation').classList.add('hidden');
+      document.getElementById('plans-step-select').classList.add('hidden');
+      document.getElementById('plans-step-checkout').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToPlans() {
+      document.getElementById('plans-step-checkout').classList.add('hidden');
+      document.getElementById('plans-step-select').classList.remove('hidden');
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      const map = {
+        'Pix': 'pay-method-pix',
+        'Boleto Bancário': 'pay-method-boleto',
+        'Cartão de Crédito': 'pay-method-cartao',
+        'Link de Pagamento': 'pay-method-link',
+      };
+
+      Object.entries(map).forEach(([label, id]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        if (label === method) {
+          btn.className = 'p-3.5 rounded-xl border-2 border-prudeBlue bg-prudeMint/15 text-left transition cursor-pointer';
+        } else {
+          btn.className = 'p-3.5 rounded-xl border border-slate-200 hover:border-prudeBlue text-left transition cursor-pointer';
+        }
+      });
+
+      renderPaymentDynamicFields(method);
+      const confEl = document.getElementById('checkout-confirmation');
+      if (confEl) confEl.classList.add('hidden');
+    }
+
+    function renderPaymentDynamicFields(method) {
+      const container = document.getElementById('payment-dynamic-fields');
+      const submitBtn = document.getElementById('checkout-submit-btn');
+      if (!container) return;
+
+      if (method === 'Pix') {
+        if (submitBtn) submitBtn.textContent = 'Gerar QR Code e Pix Copia e Cola';
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs sm:text-sm font-extrabold text-prudeNavy">Dados para emissão do Pix</h4>
+            <span class="text-[11px] font-semibold text-prudeTeal">Sem validade bancária</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pix-cpf" class="block text-xs font-bold text-slate-600 mb-1">CPF ou CNPJ do pagador (fictício)</label>
+              <input
+                id="pix-cpf"
+                type="text"
+                required
+                placeholder="000.000.000-00"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-prudeBlue"
+              />
+            </div>
+            <div>
+              <label for="pix-tipo-chave" class="block text-xs font-bold text-slate-600 mb-1">Formato de recebimento</label>
+              <select
+                id="pix-tipo-chave"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-prudeBlue"
+              >
+                <option value="QR Code + Copia e Cola">QR Code + Código Copia e Cola</option>
+                <option value="Chave Aleatória">Chave Aleatória Demonstrativa</option>
+              </select>
+            </div>
+          </div>
+        `;
+      } else if (method === 'Boleto Bancário') {
+        if (submitBtn) submitBtn.textContent = 'Gerar Boleto Bancário (Não funcional)';
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs sm:text-sm font-extrabold text-prudeNavy">Dados obrigatórios para registro do Boleto</h4>
+            <span class="text-[11px] font-semibold text-rose-700">Ficha meramente ilustrativa</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label for="boleto-doc" class="block text-xs font-bold text-slate-600 mb-1">CPF / CNPJ (fictício)</label>
+              <input
+                id="boleto-doc"
+                type="text"
+                required
+                placeholder="000.000.000-00"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-prudeBlue"
+              />
+            </div>
+            <div>
+              <label for="boleto-cep" class="block text-xs font-bold text-slate-600 mb-1">CEP</label>
+              <input
+                id="boleto-cep"
+                type="text"
+                required
+                placeholder="84400-000"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-prudeBlue"
+              />
+            </div>
+            <div>
+              <label for="boleto-cidade" class="block text-xs font-bold text-slate-600 mb-1">Cidade / UF</label>
+              <input
+                id="boleto-cidade"
+                type="text"
+                required
+                value="Prudentópolis - PR"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-prudeBlue"
+              />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="boleto-endereco" class="block text-xs font-bold text-slate-600 mb-1">Endereço completo do sacado (fictício)</label>
+              <input
+                id="boleto-endereco"
+                type="text"
+                required
+                placeholder="Ex.: Rua XV de Novembro, 100 — Centro"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-prudeBlue"
+              />
+            </div>
+          </div>
+        `;
+      } else if (method === 'Cartão de Crédito') {
+        if (submitBtn) submitBtn.textContent = 'Simular autorização no cartão';
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-prudeNavy">Dados do Cartão de Crédito (Use apenas números fictícios)</h4>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-800">NÃO COBRA / NÃO SALVA</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-6 gap-3.5">
+            <div class="sm:col-span-4">
+              <label for="card-number" class="block text-xs font-bold text-slate-600 mb-1">Número do cartão (fictício)</label>
+              <input
+                id="card-number"
+                type="text"
+                required
+                maxlength="19"
+                placeholder="0000 0000 0000 0000"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-sm focus:outline-none focus:border-prudeBlue"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="card-brand" class="block text-xs font-bold text-slate-600 mb-1">Bandeira</label>
+              <select
+                id="card-brand"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-prudeBlue"
+              >
+                <option value="Mastercard">Mastercard</option>
+                <option value="Visa">Visa</option>
+                <option value="Elo">Elo</option>
+                <option value="Hipercard">Hipercard</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <label for="card-holder" class="block text-xs font-bold text-slate-600 mb-1">Nome impresso no cartão</label>
+              <input
+                id="card-holder"
+                type="text"
+                required
+                placeholder="JOAO D SILVA"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white uppercase text-sm focus:outline-none focus:border-prudeBlue"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="card-expiry" class="block text-xs font-bold text-slate-600 mb-1">Validade (MM/AA)</label>
+              <input
+                id="card-expiry"
+                type="text"
+                required
+                maxlength="5"
+                placeholder="12/30"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-sm focus:outline-none focus:border-prudeBlue"
+              />
+            </div>
+            <div class="sm:col-span-1">
+              <label for="card-cvv" class="block text-xs font-bold text-slate-600 mb-1">CVV</label>
+              <input
+                id="card-cvv"
+                type="text"
+                required
+                maxlength="4"
+                placeholder="000"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-sm focus:outline-none focus:border-prudeBlue"
+              />
+            </div>
+            <div class="sm:col-span-6">
+              <label for="card-installments" class="block text-xs font-bold text-slate-600 mb-1">Parcelamento ilustrativo</label>
+              <select
+                id="card-installments"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-prudeBlue"
+              >
+                <option value="1x sem juros">1x à vista sem juros</option>
+                <option value="3x sem juros">3x sem juros</option>
+                <option value="6x sem juros">6x sem juros</option>
+                <option value="12x (somente Plano Anual)">12x (aplicável ao Plano Anual)</option>
+              </select>
+            </div>
+          </div>
+        `;
+      } else {
+        if (submitBtn) submitBtn.textContent = 'Gerar Link de Pagamento (Inativo)';
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs sm:text-sm font-extrabold text-prudeNavy">Configuração do Link de Pagamento</h4>
+            <span class="text-[11px] font-semibold text-prudeTeal">URL demonstrativa</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="link-channel" class="block text-xs font-bold text-slate-600 mb-1">Canal de envio preferido</label>
+              <select
+                id="link-channel"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-prudeBlue"
+              >
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="E-mail">E-mail</option>
+                <option value="Copiar link na tela">Copiar link direto na tela</option>
+              </select>
+            </div>
+            <div>
+              <label for="link-validity" class="block text-xs font-bold text-slate-600 mb-1">Prazo de expiração do link</label>
+              <select
+                id="link-validity"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-prudeBlue"
+              >
+                <option value="24 horas">24 horas (padrão)</option>
+                <option value="48 horas">48 horas</option>
+              </select>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function confirmDemoSubscription(e) {
+      e.preventDefault();
+      const plan = PLANS_DATA[selectedPlanKey] || PLANS_DATA.anual;
+      const clientName = document.getElementById('checkout-client-name').value.trim();
+      const clientContact = document.getElementById('checkout-client-contact').value.trim();
+      const dueDate = new Date(Date.now() + 3 * 86400000).toLocaleDateString('pt-BR');
+
+      const confEl = document.getElementById('checkout-confirmation');
+      confEl.classList.remove('hidden');
+
+      let artifactHtml = '';
+      if (selectedPaymentMethod === 'Boleto Bancário') {
+        const doc = document.getElementById('boleto-doc')?.value.trim() || '000.000.000-00';
+        const cep = document.getElementById('boleto-cep')?.value.trim() || '84400-000';
+        const cidade = document.getElementById('boleto-cidade')?.value.trim() || 'Prudentópolis - PR';
+        const endereco = document.getElementById('boleto-endereco')?.value.trim() || 'Endereço ilustrativo';
+
+        artifactHtml = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-dashed border-rose-300 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-prudeNavy">Boleto Bancário Online • Banco 000-0</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800">NÃO FUNCIONAL / SEM VALIDADE</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600">
+              <div><strong>Pagador:</strong> ${clientName} (${doc})</div>
+              <div><strong>Vencimento:</strong> ${dueDate}</div>
+              <div><strong>Valor do documento:</strong> ${plan.checkoutPrice}</div>
+              <div class="sm:col-span-3"><strong>Endereço do sacado:</strong> ${endereco} — ${cidade} (CEP ${cep})</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-100 font-mono text-[11px] sm:text-xs text-slate-700 break-all select-all">
+              00090.00009 00000.000000 00000.000000 0 00000000000000
+            </div>
+            <div class="h-10 w-full rounded-lg bg-[repeating-linear-gradient(90deg,#0D1B4C_0px,#0D1B4C_2px,transparent_2px,transparent_5px,#0D1B4C_5px,#0D1B4C_8px,transparent_8px,transparent_11px)] opacity-75" aria-hidden="true"></div>
+            <p class="text-[11px] text-rose-700 font-semibold">
+              Aviso: Boleto gerado apenas para demonstração visual do fluxo de checkout. Não possui registro bancário e não funciona para pagamento.
+            </p>
+          </div>
+        `;
+      } else if (selectedPaymentMethod === 'Pix') {
+        const cpf = document.getElementById('pix-cpf')?.value.trim() || '000.000.000-00';
+        const formato = document.getElementById('pix-tipo-chave')?.value || 'QR Code + Copia e Cola';
+
+        artifactHtml = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-dashed border-amber-300 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-prudeNavy">Cobrança Pix Gerada (${formato})</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">NÃO FUNCIONAL / INATIVO</span>
+            </div>
+            <p class="text-xs text-slate-600"><strong>Pagador:</strong> ${clientName} • <strong>Documento:</strong> ${cpf} • <strong>Valor:</strong> ${plan.checkoutPrice}</p>
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="w-24 h-24 rounded-xl border border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-center p-2 shrink-0">
+                <span class="text-[10px] font-extrabold text-prudeNavy">QR CODE</span>
+                <span class="text-[9px] text-rose-600 font-bold mt-1">INATIVO</span>
+              </div>
+              <div class="flex-1 w-full space-y-1.5">
+                <span class="block text-[11px] font-bold text-slate-500">Pix Copia e Cola (fictício):</span>
+                <p class="font-mono text-[11px] bg-slate-100 p-2.5 rounded-xl text-slate-700 break-all">
+                  00020126360014BR.GOV.BCB.PIX0114DEMO-ACHEI-PRUDE5204000053039865802BR5914ACHEI EM PRUDE6013PRUDENTOPOLIS6304FFFF
+                </p>
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-800 font-semibold">
+              Aviso: Este QR Code e o código Copia e Cola não estão vinculados a nenhuma conta bancária e não realizam transferência.
+            </p>
+          </div>
+        `;
+      } else if (selectedPaymentMethod === 'Cartão de Crédito') {
+        const rawNumber = (document.getElementById('card-number')?.value || '').replace(/\s+/g, '');
+        const last4 = rawNumber.slice(-4) || '0000';
+        const brand = document.getElementById('card-brand')?.value || 'Cartão';
+        const holder = document.getElementById('card-holder')?.value.trim().toUpperCase() || clientName.toUpperCase();
+        const installments = document.getElementById('card-installments')?.value || '1x sem juros';
+
+        artifactHtml = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-dashed border-slate-300 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-prudeNavy">Comprovante de Simulação — Cartão de Crédito</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800">TRANSAÇÃO NÃO PROCESSADA</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600">
+              <div><strong>Portador:</strong> ${holder}</div>
+              <div><strong>Cartão:</strong> ${brand} •••• ${last4}</div>
+              <div><strong>Condição:</strong> ${installments} (${plan.checkoutPrice})</div>
+              <div><strong>Status do gateway:</strong> Modo demonstração (sem cobrança)</div>
+            </div>
+            <p class="text-[11px] text-slate-500">
+              Os dados informados não foram enviados a nenhuma operadora financeira nem armazenados em servidor.
+            </p>
+          </div>
+        `;
+      } else {
+        const channel = document.getElementById('link-channel')?.value || 'WhatsApp';
+        const validity = document.getElementById('link-validity')?.value || '24 horas';
+
+        artifactHtml = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-dashed border-prudeTeal/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-prudeNavy">Link de Pagamento Gerado (${channel})</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">URL NÃO FUNCIONAL</span>
+            </div>
+            <p class="text-xs text-slate-600"><strong>Destinatário:</strong> ${clientName} (${clientContact}) • <strong>Validade simulada:</strong> ${validity}</p>
+            <p class="font-mono text-xs bg-slate-100 p-2.5 rounded-xl text-prudeBlue break-all">
+              https://fatura-demonstrativa.acheiemprude.exemplo/checkout/${Date.now().toString().slice(-6)}
+            </p>
+            <p class="text-[11px] text-slate-500">Endereço fictício criado apenas para demonstrar o envio ao cliente — não abre página de cobrança real.</p>
+          </div>
+        `;
+      }
+
+      confEl.innerHTML = `
+        <div class="p-4 rounded-2xl bg-prudeMint/20 border border-prudeTeal/40 text-xs sm:text-sm text-prudeNavy space-y-1">
+          <p class="font-extrabold">✓ Etapa de checkout concluída (Simulação acadêmica)</p>
+          <p><strong>Plano:</strong> ${plan.name} (${plan.checkoutPrice}) • <strong>Modalidade:</strong> ${selectedPaymentMethod}</p>
+        </div>
+        ${artifactHtml}
+      `;
+    }
+
+    // Indique
+    function toggleIndiqueOutro(val) {
+      const wrapper = document.getElementById('indique-outro-wrapper');
+      const input = document.getElementById('indique-outro-texto');
+      if (!wrapper || !input) return;
+      if (val === 'Outros') {
+        wrapper.classList.remove('hidden');
+        input.required = true;
+        input.focus();
+      } else {
+        wrapper.classList.add('hidden');
+        input.required = false;
+        input.value = '';
+      }
+    }
+
+    function setIndiqueMode(mode) {
+      indiqueMode = mode;
+      const btnCliente = document.getElementById('indique-mode-cliente');
+      const btnPrestador = document.getElementById('indique-mode-prestador');
+
+      if (mode === 'cliente') {
+        btnCliente.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-prudeBlue text-white transition cursor-pointer';
+        btnPrestador.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-prudeNavy hover:bg-white/70 transition cursor-pointer';
+      } else {
+        btnPrestador.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-prudeBlue text-white transition cursor-pointer';
+        btnCliente.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-prudeNavy hover:bg-white/70 transition cursor-pointer';
+      }
+    }
+
+    function submitIndique(e) {
+      e.preventDefault();
+      const nome = document.getElementById('indique-nome').value.trim();
+      const servicoRaw = document.getElementById('indique-servico').value;
+      const outroTexto = document.getElementById('indique-outro-texto').value.trim();
+      const servico = servicoRaw === 'Outros' && outroTexto ? `Outros (${outroTexto})` : servicoRaw;
+      const bairro = document.getElementById('indique-bairro').value.trim();
+      const label = indiqueMode === 'cliente' ? 'Indicação registrada' : 'Pedido de visita registrado';
+
+      const fb = document.getElementById('indique-feedback');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<strong>${label}!</strong> Nossa equipe agendará a visita presencial para <strong>${nome}</strong> (${servico} — ${bairro}) com aviso prévio.`;
+      e.target.reset();
+      toggleIndiqueOutro('');
+    }
+
+    // FAQ e contato rápido
+    function renderFaqs() {
+      const container = document.getElementById('faq-container');
+      if (!container) return;
+      container.innerHTML = FAQS.map(
+        (item, idx) => `
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleFaq(${idx})"
+            class="w-full px-4 py-3 text-left flex items-center justify-between gap-2 bg-prudeBg/60 hover:bg-prudeBg text-xs sm:text-sm font-bold text-prudeNavy cursor-pointer"
+          >
+            <span>${item.q}</span>
+            <span id="faq-sign-${idx}" class="text-prudeBlue font-extrabold">+</span>
+          </button>
+          <div id="faq-ans-${idx}" class="hidden px-4 py-3 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100">
+            ${item.a}
+          </div>
+        </div>
+      `
+      ).join('');
+    }
+
+    function toggleFaq(idx) {
+      const ans = document.getElementById(`faq-ans-${idx}`);
+      const sign = document.getElementById(`faq-sign-${idx}`);
+      if (!ans || !sign) return;
+      const isHidden = ans.classList.toggle('hidden');
+      sign.textContent = isHidden ? '+' : '−';
+    }
+
+    // Relógio e data funcional ao vivo (Prudentópolis - PR)
+    let lastRenderedHour = new Date().getHours();
+
+    function updateClock() {
+      const clockEl = document.getElementById('live-clock');
+      const dateEl = document.getElementById('live-date');
+      if (!clockEl) return;
+      try {
+        const now = new Date();
+        if (dateEl) {
+          dateEl.textContent = now.toLocaleDateString('pt-BR', {
+            timeZone: 'America/Sao_Paulo',
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+          });
+        }
+        clockEl.textContent = now.toLocaleTimeString('pt-BR', {
+          timeZone: 'America/Sao_Paulo',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+
+        // Atualiza a rotina dos prestadores automaticamente se virar a hora
+        if (now.getHours() !== lastRenderedHour) {
+          lastRenderedHour = now.getHours();
+          renderProviders();
+        }
+      } catch (err) {
+        const now = new Date();
+        if (dateEl) dateEl.textContent = now.toLocaleDateString('pt-BR');
+        clockEl.textContent = now.toTimeString().slice(0, 8);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderProviders();
+      selectPlan('anual');
+      selectPaymentMethod('Pix');
+      renderFaqs();
+      updateClock();
+      setInterval(updateClock, 1000);
+    });
+  </script>
+</body>
+</html>
